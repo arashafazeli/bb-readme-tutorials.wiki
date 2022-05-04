@@ -1,1 +1,1 @@
-![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.moviezine.se%2Fseries%2Fbreaking-bad&psig=AOvVaw3HKPntVzxANIz0aQSjCE23&ust=1651775228720000&source=images&cd=vfe&ved=0CAwQjRxqFwoTCPjl9bS8xvcCFQAAAAAdAAAAABAD)
+![](https://d2iltjk184xms5.cloudfront.net/uploads/photo/file/94818/original.jpg)
