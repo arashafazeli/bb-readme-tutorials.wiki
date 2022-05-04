@@ -1,4 +1,3 @@
-(May the 4:th be with you)
 ## How to install Proxmox
 Proxmox Virtual Environment is a type-1 hypervisor. Think of it as “VirtualBox as a distro”. 
 It must be installed as an operating system directly on the computer but we are installng it on a viral machine..it is not recomended! (but hey, we are breaking bad)
