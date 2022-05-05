@@ -48,7 +48,7 @@ It must be installed as an operating system directly on the computer.
     Three important menu in proxmox that we will use under this lab
     - summary: when you click on summary you can check all the information about your VM (cpu, memory usage)
     - note : In this section we write things related to the VM , such as updates or other information
-    - shell: Its your commandpromt in proxmox.
+    - shell: Its like a terminal for proxmox and that is used for install program or updating on proxmox 
 
 ## Installing VM in Proxmox
     In proxmox shell: 
