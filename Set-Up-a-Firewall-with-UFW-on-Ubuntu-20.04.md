@@ -49,7 +49,7 @@ Stop the built-in SSH and remove it, then rebbot the server to make sure everyth
     root@server:/home/arash# systemctl stop ssh
     root@server:/home/arash#
 
-I remove the open-SSH server.
+Remove the open-SSH server.
 
     root@server:/home/arash# apt remove openssh-server
     Reading package lists... Done
