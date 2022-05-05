@@ -1,6 +1,19 @@
+# Zabbix
+## A software for monitoring,  
+- Network monitoring
+- Server monitoring
+- Cloud monitoring
+- Application monitoring
+- Service monitoring
+
+# Vagrant
+- Vagrant is open source software for building and maintaining portable virtual software development environments.
+- For example for VirtualBox, KVM, Hyper-V, Docker containers, VMware and AWS.
+
+
 ## Vagrantfile
-- You will need a vagranfile, write one yourself or feel free to use the one in this folder.
-    It is a Vagrantfile for VM for Zabbix and a extra klient called api.
+- You will need a vagranfile, write one yourself or feel free to use the one in the Zabbix-folder in the repository.
+    It is a Vagrantfile for two virtual machines, one for Zabbix and a extra klient called api.
 
 ## Vagrant
 - vagrant init
