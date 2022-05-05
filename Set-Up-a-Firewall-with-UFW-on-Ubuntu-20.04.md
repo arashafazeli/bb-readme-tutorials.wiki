@@ -1,6 +1,6 @@
 ##  Set Up a Firewall with UFW on Ubuntu 20.04
-
-UFW is installed by default on Ubuntu. If it has been uninstalled for some
+### info
+Uncomplicated Firewall (UFW) is a program for managing a netfilter firewall designed to be easy to use. It uses a command-line interface consisting of a small number of simple commands, and uses iptables for configuration.UFW is installed by default on Ubuntu. If it has been uninstalled for some
 reason, you can install it with this command:
    
     root@server :/home/arash# apt install ufw
