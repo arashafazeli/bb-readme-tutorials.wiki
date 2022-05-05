@@ -11,7 +11,7 @@ reason, you can install it with this command:
     ufw set to manually installed.
     0 upgraded,0 newly installed,0 to remove and 0 not upgraded.
     
-Check the current status of UFW using the terminal command below:
+## Check the current status of UFW using the terminal command below:
 
     root@server:/home/arash# ufw status
     Status: inactive
@@ -31,7 +31,7 @@ enable it.
     root@server:/home/arash# ufw enable
     Firewall is active and enabled on system startup
 
-Now i'm going to check the status of ufw.
+## check the status of ufw.
 
     root@server:/home/arash# ufw status verbose
     Status: active
@@ -44,12 +44,12 @@ Now i'm going to check the status of ufw.
     32445/tcp (v6)  ALLOW IN      Anywhere (v6)
     root@server :/home/arash#
 
-Stop the built-in SSH and remove it, then rebbot the server to make sure everything works.
+## Stop the built-in SSH and remove it, then rebbot the server to make sure everything works.
 
     root@server:/home/arash# systemctl stop ssh
     root@server:/home/arash#
 
-Remove the open-SSH server.
+## Remove the open-SSH server.
 
     root@server:/home/arash# apt remove openssh-server
     Reading package lists... Done
@@ -75,12 +75,12 @@ port is removed.
     $ssh arash@192.168.68.123
     ssh: connect to host 192.168.68.123 port 22: Connection timed out
 
-Reboot the server to check that everything is working.
+## Reboot the server to check that everything is working.
 
     root@server:/home/arash# shutdown -r now
     root@server:/home/arash#
 
-Try to logging again from client side to server side.
+## logging again from client side to server side.
 
     46704@Lenovo5 MINGW64-
     $ssh -p 32445 arash@192.168.68.123
