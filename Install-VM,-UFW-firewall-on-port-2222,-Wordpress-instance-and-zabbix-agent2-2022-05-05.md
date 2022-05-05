@@ -1,7 +1,7 @@
 More information about this lab: https://gitlab.com/chas-doe21/pmox-labb-1
 In part 1 we installed a VM on VirutalBox instead of proxmox.
 
-## Goals for part 1:
+## Goals for this lab part 1:
 - Set up a VM (full-clone VM 9000, and use cloud-init to setup the inital credentials for login and networking. Be sure to provide also an ssh-pubkey). 
 - Update the system to the latest packages available. Make also sure you have an editor you're familiar with installed in the VM.
 - Set up a firewall (suggestion: ufw or firewalld) and block all incoming traffic on all ports
