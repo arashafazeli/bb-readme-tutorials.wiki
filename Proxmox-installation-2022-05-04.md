@@ -7,19 +7,20 @@ It must be installed as an operating system directly on the computer.
 - Open VirtualBox and click on Machine and New or press CTRL+N to create a new virtual machine. 
 
 ## Our settings:
-- Name: proxmox
-- Type: Linux
-- Version: Debian 64bit
-- Memorysize : 8 GB (minimum 1gb)
-- Hard disk : Choose Create a virtual hard disk now and click on Create.
-- Hard disk file type: We choose vmdk because it is easier to move to server if needed.
-- Storage on physical hard disk:Choose Dynamically allocated and click on Create.
-- Change size of hard file type to 40 GB and click on create (minimuim 8gb).
-- Enable nested VT-X /AMD in the GUI and we changed the processors to 4 CPU.
-- Go to network option and choose the Bidged Adapter
-- On the storage uder controller: 
-  IDE we click on small image of disk under attributes and choose the downloaded iso disk file then click on OK.
-- Now you can start your VM
+
+    - Name: proxmox
+    - Type: Linux
+    - Version: Debian 64bit
+    - Memorysize : 8 GB (minimum 1gb)
+    - Hard disk : Choose Create a virtual hard disk now and click on Create.
+    - Hard disk file type: We choose vmdk because it is easier to move to server if needed.
+    - Storage on physical hard disk:Choose Dynamically allocated and click on Create.
+    - Change size of hard file type to 40 GB and click on create (minimuim 8gb).
+    - Enable nested VT-X /AMD in the GUI and we changed the processors to 4 CPU.
+    - Go to network option and choose the Bidged Adapter
+    - On the storage uder controller: 
+      IDE we click on small image of disk under attributes and choose the downloaded iso disk file then click on OK.
+    - Now you can start your VM
 
 ## After start the VM the first page of proxmax will be opend.
 
@@ -57,6 +58,6 @@ In proxmox shell: Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu
 - Click next, next, next, finish
 
 ## Useful commands
-qm is a common command https://pve.proxmox.com/pve-docs/qm.1.html
+- qm is a common command in proxmox https://pve.proxmox.com/pve-docs/qm.1.html
 - List all VM: cat /etc/pve/.vmlist 
 - Delete a VM: qm destroy VM-id # delete VM
