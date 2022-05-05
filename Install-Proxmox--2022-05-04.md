@@ -44,17 +44,18 @@ It must be installed as an operating system directly on the computer.
     - Pass : ----
 
 ## Proxmox menu
-Three important menu in proxmox that we will use under this lab
-- summary: when you click on summary you can check all the information about your VM (cpu, memory usage,.....)
-- note : In this section we write things related to the VM , such as updates or other information
+    Three important menu in proxmox that we will use under this lab
+    - summary: when you click on summary you can check all the information about your VM (cpu, memory usage,.....)
+    - note : In this section we write things related to the VM , such as updates or other information
+    - shell: Its your commandpromt in proxmox.
 
 ## Installing VM in Proxmox
-In proxmox shell: Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
-- Click "create VM button" in the upper right corner.
-- Enter any id number and name of your VM.
-- Click next
-- Select your iso file you downloaded
-- Click next, next, next, finish
+    In proxmox shell: Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
+    - Click "create VM button" in the upper right corner.
+    - Enter any id number and name of your VM.
+    - Click next
+    - Select your iso file you downloaded
+    - Click next, next, next, finish
 
 ## Useful commands
 - qm is a common command in proxmox https://pve.proxmox.com/pve-docs/qm.1.html
