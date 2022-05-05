@@ -37,7 +37,8 @@ It must be installed as an operating system directly on the computer.
     - Click on Force Unmount on the prompt. After that, you may click on Reboot on the installation wizard.
 
 ## To access the web GUI, the URL that is shown in the Proxmox CLI. Don't forget to write http://
-    - You will get a security warning which is expected. Click on Advanced and then choose accept the risk and continue.    
+    - You will get a security warning which is expected. 
+      Click on Advanced and then choose accept the risk and continue.    
     - Now you get a proxmox VE login.
     - Change the realm to Linux PAM standard authentication.
     - Username : root 
@@ -45,12 +46,13 @@ It must be installed as an operating system directly on the computer.
 
 ## Proxmox menu
     Three important menu in proxmox that we will use under this lab
-    - summary: when you click on summary you can check all the information about your VM (cpu, memory usage,.....)
+    - summary: when you click on summary you can check all the information about your VM (cpu, memory usage)
     - note : In this section we write things related to the VM , such as updates or other information
     - shell: Its your commandpromt in proxmox.
 
 ## Installing VM in Proxmox
-    In proxmox shell: Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
+    In proxmox shell: 
+    Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
     - Click "create VM button" in the upper right corner.
     - Enter any id number and name of your VM.
     - Click next
@@ -59,5 +61,5 @@ It must be installed as an operating system directly on the computer.
 
 ## Useful commands
 - qm is a common command in proxmox https://pve.proxmox.com/pve-docs/qm.1.html
-- List all VM: cat /etc/pve/.vmlist 
-- Delete a VM: qm destroy VM-id # delete VM
+- List all VM's: cat /etc/pve/.vmlist 
+- Delete a VM: qm destroy VM-id
