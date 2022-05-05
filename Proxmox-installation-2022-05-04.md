@@ -44,3 +44,11 @@ It must be installed as an operating system directly on the computer but we are 
       - Change the realm to Linux PAM standard authentication.
       - Username : root 
       - Pass : ----
+
+# Usage
+
+      - To install VM operating system:
+      - In proxmox shell: Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
+
+  
+    We should have a ISO image in proxmox,for create the VM on proxmoxyou have to run this cimmand below: w-For delet a VM on proxmox we have to use this command: ->> cat /etc/pve/.vmlist #List of all VM ->> qm destroy VM-id # delete VM
