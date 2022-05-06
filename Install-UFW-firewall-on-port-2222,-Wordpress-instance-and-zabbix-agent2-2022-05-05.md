@@ -94,6 +94,7 @@ Disable the default “It Works” site with:
     sudo service apache2 reload
 
 Configure database
+
     - sudo mysql -u root
     - mysql> CREATE DATABASE wordpress;
     - CREATE USER wordpress@localhost IDENTIFIED BY '<your-password>'; (Change password)
