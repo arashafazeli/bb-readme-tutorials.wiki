@@ -36,3 +36,92 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     - copy and paste all info to the server's ~/.ssh/authorized_keys
     - sudo reboot
 
+## Install WordPress
+
+Dependencies
+
+    - sudo apt update
+    - sudo apt install apache2 \
+                 ghostscript \
+                 libapache2-mod-php \
+                 mysql-server \
+                 php \
+                 php-bcmath \
+                 php-curl \
+                 php-imagick \
+                 php-intl \
+                 php-json \
+                 php-mbstring \
+                 php-mysql \
+                 php-xml \
+                 php-zip
+
+WordPress
+
+    - sudo mkdir -p /srv/www
+    - sudo chown www-data: /srv/www
+    - curl https://wordpress.org/latest.tar.gz | sudo -u www-data tar zx -C /srv/www
+
+Apache for WordPress
+Create Apache site for WordPress. Create /etc/apache2/sites-available/wordpress.conf with following lines:
+
+    <VirtualHost *:80>
+        DocumentRoot /srv/www/wordpress
+        <Directory /srv/www/wordpress>
+            Options FollowSymLinks
+            AllowOverride Limit Options FileInfo
+            DirectoryIndex index.php
+            Require all granted
+        </Directory>
+        <Directory /srv/www/wordpress/wp-content>
+            Options FollowSymLinks
+            Require all granted
+        </Directory>
+    </VirtualHost>
+
+Enable the site with:
+
+    sudo a2ensite wordpress
+
+Enable URL rewriting with:
+
+    sudo a2enmod rewrite
+
+Disable the default “It Works” site with:
+
+    sudo a2dissite 000-default
+
+    sudo service apache2 reload
+
+Configure database
+    - sudo mysql -u root
+    - mysql> CREATE DATABASE wordpress;
+    - CREATE USER wordpress@localhost IDENTIFIED BY '<your-password>'; (Change password)
+    - GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP,ALTER
+        -> ON wordpress.*
+        -> TO wordpress@localhost;
+    - mysql> FLUSH PRIVILEGES;
+    - mysql> quit
+    - sudo service mysql start
+
+Configure WordPress to connect to the database
+
+    - sudo -u www-data cp /srv/www/wordpress/wp-config-sample.php /srv/www/wordpress/wp-config.php
+    - sudo -u www-data sed -i 's/database_name_here/wordpress/' /srv/www/wordpress/wp-config.php
+    - sudo -u www-data sed -i 's/username_here/wordpress/' /srv/www/wordpress/wp-config.php
+    - sudo -u www-data sed -i 's/password_here/<your-password>/' /srv/www/wordpress/wp-config.php 
+Do not replace database_name_here or username_here in the commands . Do replace <your-password> with your database password.
+
+Change entries in the wp-config.php configuration file
+    - sudo -u www-data nano /srv/www/wordpress/wp-config.php
+    - change those lines
+        define('AUTH_KEY',         'zmFWS2w;K#pI%M)H_E`2QTrG&Q[,ThCYjQ<JYHHmvKKYb:,ND)U;`F&A,38I@+&R');
+        define('SECURE_AUTH_KEY',  'LWJC6CJ@mFt73Km-VLC<h&,K-n<}#l$&Q]I%_KUo /.>Q`27o#&e:FOBL!@iQ6]~');
+        define('LOGGED_IN_KEY',    'FdMS?p2|{/`lHGcO%_sezE:%20dLvs0|buOn+C.J([_vrtG]2+++@UpV0|pXDC{H');
+        define('NONCE_KEY',        '2yc+n88(P2@1UJYA-wZWgQ8+q}CYG3`L#X_j!8k|n$eq~F>{^5YQgYIa94Ik2{$<');
+        define('AUTH_SALT',        '1dagm,C`kW]j;-=bz|#y~2MGF,?OJNeS|U2n0Pp+q{~DC/#)rKhr[pAQ5+1m|2D6');
+        define('SECURE_AUTH_SALT', '.,%doK]/^.H`F>5^s|+I|O2,a+e[?$,nPEhE/k+B6>&$}6)jy+<bs9zBk0;u6u3%');
+        define('LOGGED_IN_SALT',   'WMiUhWQ+z3RQ0X4fEenM?IFYUkbrSVr`7HK#h3O)&}lkl1$8KzCY]GC/{1j:ttd^');
+        define('NONCE_SALT',       '55Z)]5is;H$]C,(W.?| HI:7T{r*(tw,bW%O_eZPS%=CHsC&c`{xZ;%6h@lhzWv~');
+Save and close the configuration file by typing ctrl+x followed by y then enter
+
