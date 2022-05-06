@@ -115,6 +115,7 @@ Do not replace database_name_here or username_here in the commands . Do replace 
 Change entries in the wp-config.php configuration file
     - sudo -u www-data nano /srv/www/wordpress/wp-config.php
     - change those lines
+
         define('AUTH_KEY',         'zmFWS2w;K#pI%M)H_E`2QTrG&Q[,ThCYjQ<JYHHmvKKYb:,ND)U;`F&A,38I@+&R');
         define('SECURE_AUTH_KEY',  'LWJC6CJ@mFt73Km-VLC<h&,K-n<}#l$&Q]I%_KUo /.>Q`27o#&e:FOBL!@iQ6]~');
         define('LOGGED_IN_KEY',    'FdMS?p2|{/`lHGcO%_sezE:%20dLvs0|buOn+C.J([_vrtG]2+++@UpV0|pXDC{H');
