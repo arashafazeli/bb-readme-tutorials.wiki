@@ -6,3 +6,6 @@ https://www.proxmox.com/en/downloads/item/proxmox-ve-7-2-iso-installer
 
 ### Zabbix
 https://www.zabbix.com/download
+
+### WordPress
+https://ubuntu.com/tutorials/install-and-configure-wordpress#1-overview
