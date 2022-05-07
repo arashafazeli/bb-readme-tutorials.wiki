@@ -11,30 +11,30 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
 
 
 ## Setting up VM
-    - sudo apt upgrade && sudo apt update
-    - sudo apt-get install openssh-server
-    - sudo systemctl enable ssh
-    - sudo systemctl start ssh
+    sudo apt upgrade && sudo apt update
+    sudo apt-get install openssh-server
+    sudo systemctl enable ssh
+    sudo systemctl start ssh
 
 ## Setting up a firewall 
-    - sudo apt install ufw
-    - sudo ufw status
-    - sudo ufw enable
+    sudo apt install ufw
+    sudo ufw status
+    sudo ufw enable
 
 ## Alowing port 2222
-    - sudo ufw default deny incoming
-    - sudo ufw allow 2222/tcp
-    - sudo vim /etc/ssh/sshd_config
-    - uncomment row #port 22
-    - change from 22 to 2222
-    - close sshd_config
-    - sudo reboot
+    sudo ufw default deny incoming
+    sudo ufw allow 2222/tcp
+    sudo vim /etc/ssh/sshd_config
+    uncomment row #port 22
+    change from 22 to 2222
+    close sshd_config
+    sudo reboot
 
 ## Setting up login with an ssh key 
-    - ssh-keygen on local computer
-    - cat ~/.ssh/id_rsa.pub
-    - copy and paste all info to the server's ~/.ssh/authorized_keys
-    - sudo reboot
+    ssh-keygen on local computer
+    cat ~/.ssh/id_rsa.pub
+    copy and paste all info to the server's ~/.ssh/authorized_keys
+    sudo reboot
 
 ## Install caddy
 
