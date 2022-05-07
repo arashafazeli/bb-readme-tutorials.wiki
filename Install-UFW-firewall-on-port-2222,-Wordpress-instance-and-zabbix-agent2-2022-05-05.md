@@ -44,9 +44,12 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
     sudo apt update
     sudo apt install caddy
-    caddy run
 
-To chec
+
+## Edit Caddyfile
+    sudo nano /etc/caddy/Caddyfile
+    - Change :80 to :<vm ipadress>
+
 
 WordPress
 
