@@ -21,9 +21,10 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     sudo ufw status
     sudo ufw enable
 
-## Alowing port 2222
+## Alowing ports
     sudo ufw default deny incoming
     sudo ufw allow 2222/tcp
+    sudo ufw allow https
     sudo vim /etc/ssh/sshd_config
     uncomment row #port 22
     change from 22 to 2222
