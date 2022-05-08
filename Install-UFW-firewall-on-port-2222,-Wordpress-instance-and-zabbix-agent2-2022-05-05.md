@@ -84,7 +84,7 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
         php_fastcgi unix//run/php/php7.4-fpm.sock
         file_server
 
-## Check WordPress Instance on port 80
+## Check WordPress Instance
     sudo systemctl restart caddy.service
     http:// <VM IP adress>
 
