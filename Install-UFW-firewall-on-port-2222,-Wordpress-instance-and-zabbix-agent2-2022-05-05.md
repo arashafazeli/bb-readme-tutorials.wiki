@@ -11,15 +11,89 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
 
 
 ## Setting up VM
-    sudo apt upgrade && sudo apt update
+    sudo apt upgrade && sudo apt update -y
     sudo apt-get install openssh-server
     sudo systemctl enable ssh
     sudo systemctl start ssh
+
+
+## Install Caddy
+    sudo apt update
+    sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo apt-key add -
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+    sudo apt update
+    sudo apt install caddy
+
+## Allow the Caddy binary to connect to privileged ports (e.g. 80, 443)
+
+    sudo setcap 'cap_net_bind_service=+ep' /usr/bin/caddy
+
+## Adding www-data settings
+
+    Add group www-data (if not exist)
+    sudo groupadd -g 33 www-data
+    sudo useradd \
+      -g www-data --no-user-group \
+      --home-dir /var/www --no-create-home \
+      --shell /usr/sbin/nologin \
+      --system --uid 33 www-data
+    
+    sudo mkdir /etc/caddy
+    sudo mkdir -p /var/www/html/php
+    sudo chown -R root:root /etc/caddy
+    sudo mkdir /etc/ssl/caddy
+    sudo chown -R root:www-data /etc/ssl/caddy
+    sudo chmod 0770 /etc/ssl/caddy
+
+## Install mysql-server
+
+    sudo apt install mysql-server
+    sudo mysql -u root
+    mysql> CREATE DATABASE wordpress;
+    mysql> CREATE USER wordpress@localhost IDENTIFIED BY '<your-password>'; (change password)
+    mysql> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP,ALTER ON wordpress.* TO wordpress@localhost;
+    mysql> FLUSH PRIVILEGES;
+    mysql> quit
+
+## Download and install WordPress
+
+    wget http://wordpress.org/latest.tar.gz
+    tar xvf latest.tar.gz
+    sudo mv wordpress /var/www/html
+    sudo chown -R www-data:www-data /var/www/html/wordpress
+    sudo mv /var/www/html/wordpress/wp-config-sample.php /var/www/html/wordpress/wp-config.php
+
+## Change  wp-config.php
+  
+    sudo vim  /var/www/html/wordpress/wp-config.php
+    define( 'DB_NAME', 'wordpress' );
+    define( 'DB_USER', 'wordpress' );
+    define( 'DB_PASSWORD', '<your password>' );
+    define( 'DB_HOST', 'localhost' );
+    define( 'DB_CHARSET', 'utf8' );
+    define( 'DB_COLLATE', '' );
+
+## Edit Caddyfile
+  
+    sudo vim /etc/caddy/Caddyfile
+    Change to:
+    :80 {
+        root * /var/www/html/wordpress
+        encode gzip zstd
+        php_fastcgi unix//run/php/php7.4-fpm.sock
+        file_server
+
+## Check WordPress Instance on port 80
+    sudo systemctl restart caddy.service
+    http:// <VM IP adress>
+
 
 ## Setting up a firewall 
     sudo apt install ufw
     sudo ufw status
     sudo ufw enable
+
 
 ## Alowing ports
     sudo ufw default deny incoming
@@ -29,96 +103,9 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     uncomment row #port 22
     change from 22 to 2222
     close sshd_config
-    sudo reboot
 
 ## Setting up login with an ssh key 
     ssh-keygen on local computer
     cat ~/.ssh/id_rsa.pub
     copy and paste all info to the server's ~/.ssh/authorized_keys
     sudo reboot
-
-## Install caddy
-
-    sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
-    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo tee /etc/apt/trusted.gpg.d/caddy-stable.asc
-    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
-    sudo apt update
-    sudo apt install caddy
-
-
-## Edit Caddyfile
-    sudo nano /etc/caddy/Caddyfile
-    - Change :80 to :<vm ipadress>
-
-
-WordPress
-
-    - sudo mkdir -p /srv/www
-    - sudo chown www-data: /srv/www
-    - curl https://wordpress.org/latest.tar.gz | sudo -u www-data tar zx -C /srv/www
-
-Apache for WordPress
-Create Apache site for WordPress. Create /etc/apache2/sites-available/wordpress.conf with following lines:
-
-    <VirtualHost *:80>
-        DocumentRoot /srv/www/wordpress
-        <Directory /srv/www/wordpress>
-            Options FollowSymLinks
-            AllowOverride Limit Options FileInfo
-            DirectoryIndex index.php
-            Require all granted
-        </Directory>
-        <Directory /srv/www/wordpress/wp-content>
-            Options FollowSymLinks
-            Require all granted
-        </Directory>
-    </VirtualHost>
-
-Enable the site with:
-
-    sudo a2ensite wordpress
-
-Enable URL rewriting with:
-
-    sudo a2enmod rewrite
-
-Disable the default “It Works” site with:
-
-    sudo a2dissite 000-default
-
-    sudo service apache2 reload
-
-Configure database
-
-    - sudo mysql -u root
-    - mysql> CREATE DATABASE wordpress;
-    - CREATE USER wordpress@localhost IDENTIFIED BY '<your-password>'; (Change password)
-    - GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP,ALTER
-        -> ON wordpress.*
-        -> TO wordpress@localhost;
-    - mysql> FLUSH PRIVILEGES;
-    - mysql> quit
-    - sudo service mysql start
-
-Configure WordPress to connect to the database
-
-    - sudo -u www-data cp /srv/www/wordpress/wp-config-sample.php /srv/www/wordpress/wp-config.php
-    - sudo -u www-data sed -i 's/database_name_here/wordpress/' /srv/www/wordpress/wp-config.php
-    - sudo -u www-data sed -i 's/username_here/wordpress/' /srv/www/wordpress/wp-config.php
-    - sudo -u www-data sed -i 's/password_here/<your-password>/' /srv/www/wordpress/wp-config.php 
-Do not replace database_name_here or username_here in the commands . Do replace <your-password> with your database password.
-
-Change entries in the wp-config.php configuration file
-    - sudo -u www-data nano /srv/www/wordpress/wp-config.php
-    - change those lines
-
-        define('AUTH_KEY',         'zmFWS2w;K#pI%M)H_E`2QTrG&Q[,ThCYjQ<JYHHmvKKYb:,ND)U;`F&A,38I@+&R');
-        define('SECURE_AUTH_KEY',  'LWJC6CJ@mFt73Km-VLC<h&,K-n<}#l$&Q]I%_KUo /.>Q`27o#&e:FOBL!@iQ6]~');
-        define('LOGGED_IN_KEY',    'FdMS?p2|{/`lHGcO%_sezE:%20dLvs0|buOn+C.J([_vrtG]2+++@UpV0|pXDC{H');
-        define('NONCE_KEY',        '2yc+n88(P2@1UJYA-wZWgQ8+q}CYG3`L#X_j!8k|n$eq~F>{^5YQgYIa94Ik2{$<');
-        define('AUTH_SALT',        '1dagm,C`kW]j;-=bz|#y~2MGF,?OJNeS|U2n0Pp+q{~DC/#)rKhr[pAQ5+1m|2D6');
-        define('SECURE_AUTH_SALT', '.,%doK]/^.H`F>5^s|+I|O2,a+e[?$,nPEhE/k+B6>&$}6)jy+<bs9zBk0;u6u3%');
-        define('LOGGED_IN_SALT',   'WMiUhWQ+z3RQ0X4fEenM?IFYUkbrSVr`7HK#h3O)&}lkl1$8KzCY]GC/{1j:ttd^');
-        define('NONCE_SALT',       '55Z)]5is;H$]C,(W.?| HI:7T{r*(tw,bW%O_eZPS%=CHsC&c`{xZ;%6h@lhzWv~');
-Save and close the configuration file by typing ctrl+x followed by y then enter
-
