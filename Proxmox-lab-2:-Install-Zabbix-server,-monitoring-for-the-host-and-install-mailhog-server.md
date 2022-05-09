@@ -35,4 +35,5 @@
     ssh-keygen on local computer
     cat ~/.ssh/id_rsa.pub
     copy and paste all info to the server's ~/.ssh/authorized_keys
+    sudo vim ~/.ssh/authorized_keys
     sudo reboot
