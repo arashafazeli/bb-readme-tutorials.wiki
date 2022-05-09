@@ -75,7 +75,8 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     define( 'DB_COLLATE', '' );
 
 ## Edit Caddyfile
-  
+Reversed proxy is not needed. Caddy resolves https.
+
     sudo vim /etc/caddy/Caddyfile
     Change to:
     :<VM IPadress> {
