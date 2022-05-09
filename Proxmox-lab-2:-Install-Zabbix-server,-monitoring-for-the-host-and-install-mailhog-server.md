@@ -1,3 +1,4 @@
+## Please read tutrorial "Install Zabbix using virtual machines with Vagrant"
 ## Goals for part 2:
 
 - Update the system to the latest packages available. Make also sure you have an editor you're familiar with installed in the VM.
@@ -8,8 +9,6 @@
 - Setup Zabbix server. Make sure to open all the needed ports in the firewall.
 - Setup monitoring for the host from Part 1. Use the Linux template, and set up even a web scenario to make sure wordpress and the admin panel       for wordpress are up and reachable.
 - Setup a MailHog server to receive mail from zabbix server. Setup the media type in Zabbix and the right actions and triggers so you get a mail for all alarms that come up in Zabbix.
-
-Please read tutrorial "Install Zabbix using virtual machines with Vagrant"
 
 ## Setting up VM
     sudo apt upgrade && sudo apt update -y
