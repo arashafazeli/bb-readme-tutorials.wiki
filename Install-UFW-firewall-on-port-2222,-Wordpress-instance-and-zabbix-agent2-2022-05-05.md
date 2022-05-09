@@ -109,6 +109,8 @@ Reversed proxy is not needed. Caddy resolves https.
 ## Setting up a firewall 
     sudo apt install ufw
     sudo ufw status
+    sudo ufw allow 10050
+    sudo ufw allow 10051
     sudo ufw allow 2222
     sudo ufw allow https
     sudo ufw enable
