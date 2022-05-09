@@ -29,7 +29,7 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
 
     sudo setcap 'cap_net_bind_service=+ep' /usr/bin/caddy
 
-## Adding www-data settings
+## Configure www-data settings
 
     Add group www-data (if not exist)
     sudo groupadd -g 33 www-data
@@ -64,7 +64,7 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     sudo chown -R www-data:www-data /var/www/html/wordpress
     sudo mv /var/www/html/wordpress/wp-config-sample.php /var/www/html/wordpress/wp-config.php
 
-## Change  wp-config.php
+## Configure wp-config.php
   
     sudo vim  /var/www/html/wordpress/wp-config.php
     define( 'DB_NAME', 'wordpress' );
@@ -74,7 +74,7 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
     define( 'DB_CHARSET', 'utf8' );
     define( 'DB_COLLATE', '' );
 
-## Edit Caddyfile
+## Configure Caddyfile
 Reversed proxy is not needed. Caddy resolves https.
 
     sudo vim /etc/caddy/Caddyfile
@@ -88,6 +88,22 @@ Reversed proxy is not needed. Caddy resolves https.
 ## Check WordPress Instance
     sudo systemctl restart caddy.service
     http:// <VM IP adress>
+
+## Install Zabbix-agent2 
+    wget https://repo.zabbix.com/zabbix/5.2/debian/pool/main/z/zabbix-release/zabbix-release_5.2-1+debian10_all.deb
+    sudo dpkg -i zabbix-release_5.2-1+debian10_all.deb
+    sudo apt update
+    sudo apt install zabbix-agent2
+
+## Configure Zabbix-agent2
+    vim /etc/zabbix/zabbix_agent2.conf
+    
+    Adjust the following properties:
+     - Server=<Write the hostname of your ZABBIX server here>
+     - ServerActive=<Write the hostname of your ZABBIX server here>
+     - Hostname=<Write the hostname of your CURRENT server here>
+
+    systemctl restart zabbix-agent2
 
 
 ## Setting up a firewall 
