@@ -78,7 +78,7 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
   
     sudo vim /etc/caddy/Caddyfile
     Change to:
-    :80 {
+    :<VM IPadress> {
         root * /var/www/html/wordpress
         encode gzip zstd
         php_fastcgi unix//run/php/php7.4-fpm.sock
