@@ -37,3 +37,34 @@
     copy and paste all info to the server's ~/.ssh/authorized_keys
     sudo vim ~/.ssh/authorized_keys
     sudo reboot
+
+## Install Zabbix repository 
+
+    wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb
+    sudo dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb
+    sudo apt update 
+
+## Install Zabbix server, frontend, agent 
+
+    sudo apt install zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent 
+
+## Create initial database
+    
+    mysql -uroot -p password
+    create database zabbix character set utf8mb4 collate utf8mb4_bin;
+    create user zabbix@localhost identified by 'password';
+    grant all privileges on zabbix.* to zabbix@localhost;
+    quit; 
+    
+## On Zabbix server host import initial schema and data
+
+    zcat /usr/share/doc/zabbix-sql-scripts/mysql/server.sql.gz | mysql -uzabbix -p zabbix 
+
+## Configure zabbix_server.conf 
+
+    DBPassword=password
+
+## Start Zabbix server and agent processes
+
+    systemctl restart zabbix-server zabbix-agent apache2
+    systemctl enable zabbix-server zabbix-agent apache2  
