@@ -92,13 +92,14 @@ In part 1 we installed a VM on VirutalBox instead of proxmox.
 ## Setting up a firewall 
     sudo apt install ufw
     sudo ufw status
+    sudo ufw allow 2222
+    sudo ufw allow https
     sudo ufw enable
 
 
-## Alowing ports
+## Change settings in sshd_config
+
     sudo ufw default deny incoming
-    sudo ufw allow 2222/tcp
-    sudo ufw allow https
     sudo vim /etc/ssh/sshd_config
     uncomment row #port 22
     change from 22 to 2222
