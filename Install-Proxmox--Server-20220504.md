@@ -52,7 +52,7 @@ It must be installed as an operating system directly on the computer.
 
 ## Installing VM in Proxmox
     In proxmox shell: 
-    Wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
+    wget https://ftp.lysator.liu.se/ubuntu-releases/20.04.4/ubuntu-20.04.4-live-server-amd64.iso
     - Click "create VM button" in the upper right corner.
     - Enter any id number and name of your VM.
     - Click next
