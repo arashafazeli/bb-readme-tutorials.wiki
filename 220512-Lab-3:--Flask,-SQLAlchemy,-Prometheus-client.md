@@ -45,7 +45,7 @@ Create a backend to a simple message board.
 To activate debug mode (restarts every time after saving the file)
 
     FLASK_ENV=development FLASK_APP=backend flask run
-Start a new terminal instance to continue!
+Start a new terminal instance to continue testing!
 
 ## Testing Flask API messages
 
