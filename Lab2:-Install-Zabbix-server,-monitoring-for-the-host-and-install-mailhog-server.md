@@ -1,4 +1,4 @@
-**NOT TESTED YET** 
+**!!NOT TESTED YET!!** 
 
 - Please read tutrorial "Install Zabbix using virtual machines with Vagrant"
 ## Goals for part 2:
