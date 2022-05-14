@@ -3,11 +3,13 @@
 
 All files you need for this lab is in the repo. All code in backend.py is explained [here](https://github.com/arashafazeli/bb-readme-tutorials/blob/main/pmox-labb-backend/backend.py)
 
-## Goals for this lab: Create a backend to a simple message board.
+## Goals for this lab
 
+Create a backend to a simple message board.
 - Set up a backend API with Flask.
 - Create 3 endpoints: messages and comments and metric
-- Use SQLAlchemy and PostgreSQL (PostgreSQL in docker container) 
+- Use SQLAlchemy and PostgreSQL (PostgreSQL in docker container)
+- Prepare for Prometheus
 
 ## Requirements
 
