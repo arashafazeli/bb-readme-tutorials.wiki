@@ -1,7 +1,7 @@
 2022-05-12
 ## Intro
 
-All files you need for this lab is in the [repo](https://github.com/arashafazeli/bb-readme-tutorials/tree/main/pmox-labb-backend). All code is explained in backend.py.
+All files you need for this lab is in the repo. All code in backend.py is explained [here](https://github.com/arashafazeli/bb-readme-tutorials/blob/main/pmox-labb-backend/backend.py)
 
 ## Goals for this lab: Create a backend to a simple message board.
 
