@@ -1,8 +1,7 @@
 2022-05-12
 ## Intro
 
-All files you need for this lab is in the repo if you want to pull them down, or you can try to type yourself.
-The code in backend.py is explained in backend_explained.py.
+All files you need for this lab is in the [repo](https://github.com/arashafazeli/bb-readme-tutorials/tree/main/pmox-labb-backend). All code is explained in backend.py.
 
 ## Goals for this lab: Create a backend to a simple message board.
 
@@ -41,10 +40,10 @@ The code in backend.py is explained in backend_explained.py.
 
     FLASK_APP=backend flask run
 
-To activate debugmode (restarts every time after saving the file)
+To activate debug mode (restarts every time after saving the file)
 
     FLASK_ENV=development FLASK_APP=backend flask run
-Start a new terminal to continue
+Start a new terminal instance to continue!
 
 ## Testing Flask API messages
 
@@ -58,6 +57,8 @@ Start a new terminal to continue
 
 ## Testing Flask API metrics
     curl -X GET  http://localhost:5000/metrics -v 
+
+This backend is used in Lab 4
 
     
 
