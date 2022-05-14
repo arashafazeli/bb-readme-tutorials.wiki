@@ -1,6 +1,6 @@
-**!!NOT TESTED YET!!** 
-
 - Please read tutrorial "Install Zabbix using virtual machines with Vagrant"
+
+**!! THIS README IS NOT TESTED YET !!** 
 ## Goals for part 2:
 
 - Update the system to the latest packages available. Make also sure you have an editor you're familiar with installed in the VM.
