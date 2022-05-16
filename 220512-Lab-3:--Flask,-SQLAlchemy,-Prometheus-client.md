@@ -51,7 +51,7 @@ Start a new terminal instance to continue testing!
 
 ## Testing Flask API messages
 
-    curl -X POST -d "author=breaking_bad" -d "title=Message created via curl" -d "Text=curl rocks" http://localhost:5000/messages
+    curl -X POST -d "author=breaking_bad" -d "title=Message created via curl" -d "text=curl rocks" http://localhost:5000/messages
     curl -X GET  http://localhost:5000/messages -v
 
 ## Testing Flask API comments
