@@ -16,7 +16,8 @@ Create a backend to a simple message board.
 - Flask - Documentation https://flask.palletsprojects.com/en/2.1.x/
 - PostgreSQL
 - SQLAlchemy
-- Docker 
+- Docker
+- PostgreSQL client 
 - Python3.9 (Expression form not supported for decorator prior to Python 3.9)
 
 ## Install and Activate virtual environment
@@ -30,6 +31,7 @@ Create a backend to a simple message board.
     sudo apt install docker-compose
     sudo chmod 666 /var/run/docker.sock
     docker-compose -f postgres.yml up
+    sudo apt install postgresql-client
     cat schema.sql | psql -h localhost -U postgres -d postgres
 
 ## Install Requirements
