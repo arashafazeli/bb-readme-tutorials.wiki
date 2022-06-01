@@ -29,12 +29,12 @@ Clone or copy the code from the repository. In OneDev folder:
 
 - Click add project
 - Name the project Test-project
+- Click Create
 
 Start a new terminal in OneDev folder and push the repository to OneDev
 
-    git init (if needed)
     git remote add onedev http://localhost:6610/Test-project
-    git push -u onedev master
+    git push onedev
 
 ## Specify Job Executor 
 
