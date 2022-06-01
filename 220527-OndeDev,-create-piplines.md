@@ -38,7 +38,7 @@ Start a new terminal in OneDev folder and push the repository to OneDev
 
 ## Specify Job Executor 
 
- - Log in to the website to see that all 5 builds have been failed.
+ - Log in to the website to see that all 5 builds failed.
  - In the OneDev menu, click Administration and click Job Excursions.
  - Click Add Executor
 
