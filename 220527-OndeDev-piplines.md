@@ -3,7 +3,7 @@
 
 ## Intro
 
-Onedev is a self-hosted Git server with Kanban and CI / CD.
+Onedev is a self-hosted Git server with Kanban and CI/CD.
 Here is a description of how to set up Onedev and define a simple pipeline with lint and pep8 to check the code quality. If there are deviations in the code, they are automatically corrected with autopep8
 
 ## Requirements
@@ -54,4 +54,24 @@ Make some changes in src/main.py and push
     git add .
     git commit -m "FUNKA.NU"
     git push
+
+## Add Access Token to Autopep8
+This is so that autopep8 can make changes to the code and be able to push up to the repo itself.
+
+- Click on admin link at the top right corner
+- Click on Access Token
+- Click the copy to clipboard button
+- Click the OneDev icon in the top left corner
+- Click on your Test-project
+- Click Settings in the bottom left corner
+- Click on Job Secrets
+- Click the button Add new secret
+
+## Name and value to the new Job Secret
+
+Name: onedev-token
+
+Value: The access-token copied to the clipboard
+
+
 
