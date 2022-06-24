@@ -117,7 +117,7 @@ Settings in Gitlab
     - AWS_S3_BUCKET The value is the name on AWS S3 bucket.
     - AWS_ACCESS_KEY_ID Access key ID from AWS IAM
     - AWS_DEFAULT_REGION Bucket AWS Region
-    - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (choose "masked variable" flag) 
+    - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
     - GITLAB_DEPLOY_TOKEN
 - Uncheck protect variable (It is only used in protected branches)
 
