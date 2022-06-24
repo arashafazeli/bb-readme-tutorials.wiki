@@ -123,16 +123,12 @@ Settings in Gitlab
 
 - Create new .gitlab-ci.yml file and copy the YML-code.
 #
-    stages:
+        stages:
         - build
-        - package
         - test
         - deploy
 
-    variables:
-        APP_VERSION: $CI_PIPELINE_IID
-
-    .build website:
+    build website:
         image: node:16-alpine
         stage: build
         script:
@@ -140,51 +136,27 @@ Settings in Gitlab
             - yarn lint
             - yarn test
             - yarn build
-            - echo $APP_VERSION > build/version.html
         artifacts:
             paths:
                 - build
 
-    .build docker image:
-        stage: package
-        image: docker:20.10.12
-        services:
-            - docker:20.10.12-dind
-        script:
-            - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER $CI_REGISTRY --password-stdin
-            - docker build -t $CI_REGISTRY_IMAGE -t $CI_REGISTRY_IMAGE:$APP_VERSION .
-            - docker image ls
-            - docker push --all-tags $CI_REGISTRY_IMAGE
-
-    .test docker image:
+    test website:
+        image: node:16-alpine
         stage: test
-        image: curlimages/curl
-        services:
-            - name: $CI_REGISTRY_IMAGE:$APP_VERSION
-              alias: website
         script:
-            - curl http://website/version.html | grep $APP_VERSION
+            - yarn global add serve
+            - apk add curl
+            - serve -s build &
+            - sleep 10
+            - curl http://localhost:3000 | grep "React App"
 
-    deploy to production:
-        image:
+    deploy to s3:
+        stage: deploy
+        image: 
             name: amazon/aws-cli:2.4.11
             entrypoint: [""]
-        stage: deploy
-        variables:
-            APP_NAME: My website
-            APP_ENV_NAME: Mywebsite-env
-        environment: production
+        rules:
+            - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
         script:
             - aws --version
-            - yum install -y gettext
-            - export DEPLOY_TOKEN=$(echo $GITLAB_DEPLOY_TOKEN | tr -d "\n" | base64)
-            - envsubst < templates/Dockerrun.aws.json > Dockerrun.aws.json
-            - envsubst < templates/auth.json > auth.json
-            - cat Dockerrun.aws.json
-            - cat auth.json
-            - aws s3 cp Dockerrun.aws.json s3://$AWS_S3_BUCKET/Dockerrun.aws.json
-            - aws s3 cp auth.json s3://$AWS_S3_BUCKET/auth.json
-
-
-
-
+            - aws s3 sync build s3://$AWS_S3_BUCKET --delete
