@@ -1,7 +1,7 @@
 2022-06-23
 
 ## Intro
-This readme is divided into two parts. The first part is about continuous integration (CI) in Gitlab. The second is about continuous deployment (CD) to AWS S3. The pipeline executes both ci and cdwill and is created in Gitlab Web Ide. GIT is not used in this lab.
+This readme is divided into two parts. The first part is about continuous integration (CI) in Gitlab. The second is about continuous deployment (CD) to AWS S3. The pipeline executes both ci and cd and is created in Gitlab Web Ide. GIT is not used in this lab.
 AWS S3 stands for Simple Storage Service. It is possible to host a wewbservice from S3.
 
 This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwLyK2U
