@@ -69,7 +69,8 @@ Global variables can be defined and used as above. To access a the output from a
 ## Continuous Integration in GitLab
 - Create new .gitlab-ci.yml file and copy the YML-code.
 - To create a Node.js website, node docker image is used.
-- The pipelines run after each change in any file.
+- The pipelines runs automatically after every changes in any file.
+- If the pipeline breaks the merge request will not execute.
 - The website is built and tested by the pipeline, inside the docker container.
 
 # 
