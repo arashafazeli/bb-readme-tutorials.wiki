@@ -1,8 +1,8 @@
 2022-06-23
 
 ## Intro
-This readme is divided into three parts. The first part is about continuous integration (CI) in Gitlab. The second is about deployment to AWS S3. The third part is about deployment to docker containers in AWS.
-The pipelines and website will be created in Gitlab Web Ide. GIT is not used.
+This readme is divided into two parts. The first part is about continuous integration (CI) in Gitlab. The second is about continuous deployment (CD) to AWS S3. The pipeline executes both ci and cdwill and is created in Gitlab Web Ide. GIT is not used in this lab.
+AWS S3 stands for Simple Storage Service. It is possible to host a wewbservice from S3.
 
 This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwLyK2U
 
@@ -99,7 +99,7 @@ Global variables can be defined and used as above. To access a the output from a
             - sleep 10
             - curl http://localhost:3000 | grep "React App"
 
-## Continuous Deployment (AWS S3 Simple Storage Service)
+## Continuous Deployment to AWS S3
 Setting in AWS
 - In the search box on the AWS console. Search on s3
     - Click Create bucket.
