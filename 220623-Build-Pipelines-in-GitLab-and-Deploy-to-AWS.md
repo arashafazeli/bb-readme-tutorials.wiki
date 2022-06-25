@@ -104,9 +104,33 @@ Setting in AWS
 - In the search box on the AWS console. Search on s3
     - Click Create bucket.
     - Enter Bucket name (must be unique) and AWS Region.
-    - Click the Click Create bucket at the bottom
+    - Click on Create bucket at the bottom
+    . Click properties and edit Static website hosting.
+        - Enable
+        - Host static website
+        - Index document : index.html
+        - Error document : index.html
+        - Save changes
 
--Search on IAM
+    - Click permissions
+        - Edit block public access. Uncheck block public access.
+        - Add bucket policy
+        - Change "Resource" to your Bucket Name
+#
+    {
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "PublicRead",
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::<BUCKET NAME>/*"
+        }
+    ]
+}
+
+- Search on IAM
     - Add user: gitlab. Select AccessKey: Programmic access
     - Next
     - Add existing policies: AmazonS3FullAccess , AdministratorAccess-AWSElasticBeanstalk
