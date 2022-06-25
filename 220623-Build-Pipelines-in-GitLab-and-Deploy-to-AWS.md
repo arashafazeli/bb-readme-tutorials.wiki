@@ -14,7 +14,7 @@ This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwL
 ## Preparations
 
 GitLab:
-- Clone repository https://gitlab.com/kjebo/labb.git
+- Clone website repository https://gitlab.com/kjebo/labb.git
 - Create a new blank project in GitLab
 - In the Profile Account in the top right corner. Select preferences, click "Render whitespace characters in the Web IDE"
 - It is not possible to commit changes directly to the main branch. To protect the main, only merge requests are approved.
