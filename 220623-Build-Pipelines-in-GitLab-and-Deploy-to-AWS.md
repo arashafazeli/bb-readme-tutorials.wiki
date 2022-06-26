@@ -120,25 +120,25 @@ Global variables can be defined and used as above. To access a the output from a
         - Change "Resource" to your Bucket Name
 #
     {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Sid": "PublicRead",
-            "Effect": "Allow",
-            "Principal": "*",
-            "Action": "s3:GetObject",
-            "Resource": "arn:aws:s3:::<BUCKET NAME>/*"
-        }
-    ]
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "PublicRead",
+                "Effect": "Allow",
+                "Principal": "*",
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::<BUCKET NAME>/*"
+            }
+        ]
     }
 
 
-
 **- Search on IAM**
-    - Add user: gitlab. Select AccessKey: Programmic access
-    - Next
-    - Add existing policies: AmazonS3FullAccess , AdministratorAccess-AWSElasticBeanstalk
-    - Copy Access key ID and Secret access key to clipboard
+
+- Add user: gitlab. Select AccessKey: Programmic access
+- Next
+- Add existing policies: AmazonS3FullAccess , AdministratorAccess-AWSElasticBeanstalk
+- Copy Access key ID and Secret access key to clipboard
 
 **Settings in Gitlab**
 - Click settings, repository, expand Deploy tokens. Create new token
