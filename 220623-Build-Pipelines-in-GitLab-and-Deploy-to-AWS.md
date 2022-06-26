@@ -17,7 +17,7 @@ GitLab:
 - Clone website repository https://gitlab.com/kjebo/labb.git
 - Create a new blank project in GitLab
 - In the Profile Account in the top right corner. Select preferences, click "Render whitespace characters in the Web IDE"
-- It is not possible to commit changes directly to the main branch. To protect the main, only merge requests are approved.
+- It is not possible to commit changes directly to the main branch. To protect main, only merge requests are approved.
 - In the new project Click Settings, Repository, expand Protected branches. In Allowed to push menu Select "no one"
 - Click General, expand Merge requests. 
     - Merge method: Fast-forward merge
