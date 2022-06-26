@@ -142,7 +142,7 @@ Settings in Gitlab
     - Name: AWS
     - Username: AWS 
     - Scope read_repository, read_registry
-- Click Deployments, Eniroments. Add two new enviroments: Production = 
+
 - Click settings, CI/CD, expand  Variables, add new variable. Create:
     - AWS_S3_BUCKET (for staging) Value is the name on AWS S3 bucket.
     - AWS_S3_BUCKET (for production) Value is the name on AWS S3 bucket.
@@ -151,7 +151,10 @@ Settings in Gitlab
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
     - GITLAB_DEPLOY_TOKEN
 - Uncheck protect variable (It is only used in protected branches)
-- Click Deployments, Eniroments. Add two new enviroments: Production: Value is the URL to AWS_S3_bucket (for production).Staging Value is the URL to AWS_S3_bucket (for staging)
+- Click Deployments, Eniroments. Add two new enviroments: Productions and Staging.
+    - Production: Value is the URL to AWS_S3_bucket (for production).
+    - Staging: Value is the URL to AWS_S3_bucket (for staging)
+
 - Create new .gitlab-ci.yml file and copy the YML-code.
 #
      stages:
