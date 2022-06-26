@@ -116,7 +116,7 @@ Global variables can be defined and used as above. To access a the output from a
 
     - Click permissions
         - Edit block public access. Uncheck block public access.
-        - Add bucket policy
+        - Add bucket policy. Copy the code.
         - Change "Resource" to your Bucket Name
 #
     {
@@ -147,12 +147,12 @@ Global variables can be defined and used as above. To access a the output from a
     - Scope read_repository, read_registry
 
 - Click Deployments, Environments. Add two new environments: staging and production.
-    - production: Value is the URL to AWS_S3_bucket (for staging).
-    - staging: Value is the URL to AWS_S3_bucket (for production)
+    - production: Value is the URL to AWS staging bucket.
+    - staging: Value is the URL to AWS production bucket.
 
 - Click settings, CI/CD, expand  Variables, add new variable. Create:
-    - AWS_S3_BUCKET (Select Environment scope: staging) Value is the url to AWS S3  staging bucket.
-    - AWS_S3_BUCKET (Select Environment scope: production) Value is the url to AWS S3 production bucket.
+    - AWS_S3_BUCKET (Select Environment scope: staging) Value is the name on staging bucket.
+    - AWS_S3_BUCKET (Select Environment scope: production) Value is the name on production bucket.
     - AWS_ACCESS_KEY_ID Access key ID from AWS IAM
     - AWS_DEFAULT_REGION Bucket AWS Region
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
