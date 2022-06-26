@@ -133,7 +133,7 @@ Global variables can be defined and used as above. To access a the output from a
     }
 
 
-**- Search on IAM**
+**Search on IAM**
 
 - Add user: gitlab. Select AccessKey: Programmic access
 - Next
