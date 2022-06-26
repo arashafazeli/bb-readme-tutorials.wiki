@@ -28,7 +28,7 @@ This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwL
 
 
 ## The YML file
-About Job artifacts and variables in yml
+**About Job artifacts and variables in yml**
 - Create new .gitlab-ci.yml file and copy the YML-code.
 
 ###    
