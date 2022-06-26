@@ -216,5 +216,5 @@ Global variables can be defined and used as above. To access a the output from a
         extends: .deploy
 
 - Staging and production are two different buckets in S3 i.e. two different websites. If pipeline breaks in job "deploy to staging" the job "deploy to production" will not be executed.
-- The environment controls which website to update with job .deploy
+- Environment controls which website to update
 - $APP_VERSION is a variable that is set in job "build website" and double-checked in both "deploy to staging" and "deploy to production".
