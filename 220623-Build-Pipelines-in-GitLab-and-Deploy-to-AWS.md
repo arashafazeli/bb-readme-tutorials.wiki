@@ -210,3 +210,6 @@ Settings in Gitlab
         stage: deploy production
         environment: production
         extends: .deploy
+
+- Staging and production are two different buckets in S3, i.e. two different websites. If pipeline breaks in job "deploy to staging" the job "deploy to production" will not be executed.
+- $APP_VERSION is a variable that is set in stage: build website and double-checked in jobs "deploy to staging" and "deploy to production"
