@@ -147,8 +147,8 @@ Settings in Gitlab
     - Scope read_repository, read_registry
 
 - Click settings, CI/CD, expand  Variables, add new variable. Create:
-    - AWS_S3_BUCKET (for staging) Value is the name on AWS S3 bucket.
-    - AWS_S3_BUCKET (for production) Value is the name on AWS S3 bucket.
+    - AWS_S3_BUCKET (Select Environment scope: staging) Value is the name on AWS S3  staging bucket.
+    - AWS_S3_BUCKET (Select Environment scope: production) Value is the name on AWS S3 production bucket.
     - AWS_ACCESS_KEY_ID Access key ID from AWS IAM
     - AWS_DEFAULT_REGION Bucket AWS Region
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
