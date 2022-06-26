@@ -102,6 +102,7 @@ Global variables can be defined and used as above. To access a the output from a
 
 ## Continuous Deployment to AWS S3
 Setting in AWS
+- Create two buckets with same settings but with different names. One for staging and one for production.
 - In the search box on the AWS console. Search on s3
     - Click Create bucket.
     - Enter Bucket name (must be unique) and AWS Region.
@@ -131,7 +132,7 @@ Setting in AWS
     ]
 }
 
-- Create two buckets with the same settings but different names. One for staging and one for production.
+
 
 - Search on IAM
     - Add user: gitlab. Select AccessKey: Programmic access
