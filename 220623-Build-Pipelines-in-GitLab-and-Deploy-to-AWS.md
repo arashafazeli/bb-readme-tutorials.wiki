@@ -130,7 +130,7 @@ Setting in AWS
             "Resource": "arn:aws:s3:::<BUCKET NAME>/*"
         }
     ]
-}
+    }
 
 
 
