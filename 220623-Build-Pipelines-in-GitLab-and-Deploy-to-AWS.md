@@ -151,9 +151,9 @@ Settings in Gitlab
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
     - GITLAB_DEPLOY_TOKEN
 - Uncheck protect variable (It is only used in protected branches)
-- Click Deployments, Eniroments. Add two new enviroments: Productions and Staging.
-    - Production: Value is the URL to AWS_S3_bucket (for production).
-    - Staging: Value is the URL to AWS_S3_bucket (for staging)
+- Click Deployments, Eniroments. Add two new enviroments: productions and staging.
+    - production: Value is the URL to AWS_S3_bucket (for production).
+    - staging: Value is the URL to AWS_S3_bucket (for staging)
 
 - Create new .gitlab-ci.yml file and copy the YML-code.
 #
@@ -211,5 +211,6 @@ Settings in Gitlab
         environment: production
         extends: .deploy
 
-- Staging and production are two different buckets in S3, i.e. two different websites. If pipeline breaks in job "deploy to staging" the job "deploy to production" will not be executed.
+- Staging and production are two different buckets in S3 i.e. two different websites. If pipeline breaks in job "deploy to staging" the job "deploy to production" will not be executed.
+- The environment controls which website to update with job .deploy
 - $APP_VERSION is a variable that is set in job "build website" and double-checked in both "deploy to staging" and "deploy to production".
