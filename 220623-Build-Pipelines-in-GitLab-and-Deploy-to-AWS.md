@@ -13,7 +13,7 @@ This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwL
 
 ## Preparations
 
-GitLab:
+**GitLab:**
 - Clone website repository https://gitlab.com/kjebo/labb.git
 - Create a new blank project in GitLab
 - In the Profile Account in the top right corner. Select preferences, click "Render whitespace characters in the Web IDE"
@@ -101,7 +101,7 @@ Global variables can be defined and used as above. To access a the output from a
             - curl http://localhost:3000 | grep "React App"
 
 ## Continuous Deployment to AWS S3
-Setting in AWS
+**Setting in AWS**
 - Create two buckets with same settings but with different names. One for staging and one for production.
 - In the search box on the AWS console. Search on s3
     - Click Create bucket.
@@ -134,13 +134,13 @@ Setting in AWS
 
 
 
-- Search on IAM
+**- Search on IAM**
     - Add user: gitlab. Select AccessKey: Programmic access
     - Next
     - Add existing policies: AmazonS3FullAccess , AdministratorAccess-AWSElasticBeanstalk
     - Copy Access key ID and Secret access key to clipboard
 
-Settings in Gitlab
+**Settings in Gitlab**
 - Click settings, repository, expand Deploy tokens. Create new token
     - Name: AWS
     - Username: AWS 
