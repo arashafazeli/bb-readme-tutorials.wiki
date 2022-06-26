@@ -146,17 +146,18 @@ Global variables can be defined and used as above. To access a the output from a
     - Username: AWS 
     - Scope read_repository, read_registry
 
+- Click Deployments, Environments. Add two new environments: staging and production.
+    - production: Value is the URL to AWS_S3_bucket (for staging).
+    - staging: Value is the URL to AWS_S3_bucket (for production)
+
 - Click settings, CI/CD, expand  Variables, add new variable. Create:
-    - AWS_S3_BUCKET (Select Environment scope: staging) Value is the name on AWS S3  staging bucket.
-    - AWS_S3_BUCKET (Select Environment scope: production) Value is the name on AWS S3 production bucket.
+    - AWS_S3_BUCKET (Select Environment scope: staging) Value is the url to AWS S3  staging bucket.
+    - AWS_S3_BUCKET (Select Environment scope: production) Value is the url to AWS S3 production bucket.
     - AWS_ACCESS_KEY_ID Access key ID from AWS IAM
     - AWS_DEFAULT_REGION Bucket AWS Region
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
     - GITLAB_DEPLOY_TOKEN
 - Uncheck protect variable (It is only used in protected branches)
-- Click Deployments, Eniroments. Add two new enviroments: productions and staging.
-    - production: Value is the URL to AWS_S3_bucket (for production).
-    - staging: Value is the URL to AWS_S3_bucket (for staging)
 
 - Create new .gitlab-ci.yml file and copy the YML-code.
 #
