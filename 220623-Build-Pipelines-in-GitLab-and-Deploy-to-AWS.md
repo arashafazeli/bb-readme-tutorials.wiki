@@ -1,7 +1,7 @@
 2022-06-23
 
 ## Intro
-This readme is divided into two parts. The first part is about continuous integration (CI) in Gitlab. The second is about continuous deployment (CD) to AWS S3. The pipeline executes both CI and CD and is created in Gitlab Web Ide. GIT is not used in this lab.
+This readme is divided into two parts. The first part is about continuous integration (CI) in Gitlab. The second is about continuous deployment (CD) in AWS S3. The pipeline executes both CI and CD and is created in Gitlab Web Ide. GIT is not used in this lab.
 AWS S3 stands for Simple Storage Service. It is possible to host a webservice in S3.
 
 This is a write-up from Youtube tutorial https://www.youtube.com/watch?v=PGyhBwLyK2U
@@ -106,13 +106,14 @@ Global variables can be defined and used as above. To access a the output from a
 - In the search box on the AWS console. Search on s3
     - Click Create bucket.
     - Enter Bucket name (must be unique) and AWS Region.
-    - Click on Create bucket at the bottom
+    - Click Create bucket at the bottom
     . Click properties for both buckets and edit Static website hosting.
         - Enable
         - Host static website
         - Index document : index.html
         - Error document : index.html
         - Save changes
+        - Copy the buckets URL
 
     - Click permissions
         - Edit block public access. Uncheck block public access.
