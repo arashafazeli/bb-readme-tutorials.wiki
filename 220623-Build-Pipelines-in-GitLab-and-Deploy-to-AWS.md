@@ -113,7 +113,7 @@ Global variables can be defined and used as above. To access a the output from a
         - Index document : index.html
         - Error document : index.html
         - Save changes
-        - Copy the buckets URL
+
 
     - Click permissions
         - Edit block public access. Uncheck block public access.
@@ -133,6 +133,7 @@ Global variables can be defined and used as above. To access a the output from a
         ]
     }
 
+- Copy the buckets URL
 
 **Search on IAM**
 
