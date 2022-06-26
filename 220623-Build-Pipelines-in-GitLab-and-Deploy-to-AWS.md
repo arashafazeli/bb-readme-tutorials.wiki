@@ -138,20 +138,30 @@ Setting in AWS
     - Copy Access key ID and Secret access key to clipboard
 
 Settings in Gitlab
+- Click settings, repository, expand Deploy tokens. Create new token
+    - Name: AWS
+    - Username: AWS 
+    - Scope read_repository, read_registry
+- Click Deployments, Eniroments. Add two new enviroments: Production = 
 - Click settings, CI/CD, expand  Variables, add new variable. Create:
-    - AWS_S3_BUCKET The value is the name on AWS S3 bucket.
+    - AWS_S3_BUCKET (for staging) Value is the name on AWS S3 bucket.
+    - AWS_S3_BUCKET (for production) Value is the name on AWS S3 bucket.
     - AWS_ACCESS_KEY_ID Access key ID from AWS IAM
     - AWS_DEFAULT_REGION Bucket AWS Region
     - AWS_SECRET_ACCESS_KEY Secret access key from AWS IAM (check "masked variable" flag) 
     - GITLAB_DEPLOY_TOKEN
 - Uncheck protect variable (It is only used in protected branches)
-
+- Click Deployments, Eniroments. Add two new enviroments: Production: Value is the URL to AWS_S3_bucket (for production).Staging Value is the URL to AWS_S3_bucket (for staging)
 - Create new .gitlab-ci.yml file and copy the YML-code.
 #
-        stages:
+     stages:
         - build
         - test
-        - deploy
+        - deploy staging
+        - deploy production
+
+    variables:
+        APP_VERSION: $CI_PIPELINE_IID
 
     build website:
         image: node:16-alpine
@@ -161,6 +171,7 @@ Settings in Gitlab
             - yarn lint
             - yarn test
             - yarn build
+            - echo $APP_VERSION > build/version.html
         artifacts:
             paths:
                 - build
@@ -175,8 +186,7 @@ Settings in Gitlab
             - sleep 10
             - curl http://localhost:3000 | grep "React App"
 
-    deploy to s3:
-        stage: deploy
+    .deploy:
         image: 
             name: amazon/aws-cli:2.4.11
             entrypoint: [""]
@@ -185,3 +195,15 @@ Settings in Gitlab
         script:
             - aws --version
             - aws s3 sync build s3://$AWS_S3_BUCKET --delete
+            - curl $CI_ENVIRONMENT_URL | grep "React App"
+            - curl $CI_ENVIRONMENT_URL/version.html | grep $APP_VERSION
+
+    deploy to staging:
+        stage: deploy staging
+        environment: staging
+        extends: .deploy
+
+    deploy to production:
+        stage: deploy production
+        environment: production
+        extends: .deploy
