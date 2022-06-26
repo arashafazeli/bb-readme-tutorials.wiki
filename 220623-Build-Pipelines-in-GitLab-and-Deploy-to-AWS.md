@@ -106,7 +106,7 @@ Setting in AWS
     - Click Create bucket.
     - Enter Bucket name (must be unique) and AWS Region.
     - Click on Create bucket at the bottom
-    . Click properties and edit Static website hosting.
+    . Click properties for both buckets and edit Static website hosting.
         - Enable
         - Host static website
         - Index document : index.html
@@ -130,6 +130,8 @@ Setting in AWS
         }
     ]
 }
+
+- Create two buckets with the same settings but different names. One for staging and one for production.
 
 - Search on IAM
     - Add user: gitlab. Select AccessKey: Programmic access
