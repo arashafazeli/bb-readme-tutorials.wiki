@@ -1,7 +1,7 @@
 2022-08-08
 
 ## Intro
-This readme will cover how to install and run one Kubernetes Node locally on the computer.
+This readme will cover how to install and run one Kubernetes Node locally.
 
 ## Kubernetes:
 
@@ -31,7 +31,7 @@ K8S is short for Kubernetes. K (+8 other letters) S
 - KUBECTL cli tool to manage K8S clusters
 
 ## Requirements
-- Minikube: creates K8S cluster with single Node (works as MasterNode and WorkerNode)
+- Minikube: creates cluster with a single node (works as both  MasterNode and WorkerNode)
 - Container manager: eg. Virutalbox
 - Kubectl
 - VS code + installed kuberneters extension
@@ -71,8 +71,9 @@ K8S is short for Kubernetes. K (+8 other letters) S
 
 Create Pods in default namespace only.
 
-When using image command, Kubernetes will pull it the image from dockerhub
-Below shows nginx web server
+When using image command, kubernetes pull the image from dockerhub.
+
+Below shows nginx web server:
 
 ###
     kubectl run nginx --image=nginx
