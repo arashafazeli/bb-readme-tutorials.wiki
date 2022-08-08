@@ -79,7 +79,7 @@ Below shows nginx web server:
     kubectl run nginx --image=nginx
     kubectl get pods -o wide
     kubectl describe pod nginx
-Log in to the Node with SSH again and use command to see the new containers
+Log in again to the node with SSH and use docker command to see the new containers
 There are two containers. The one marked "- pause" is a backup (do not use)
 ###
     ssh docker@<IP-Address>   pwd: tcuser
