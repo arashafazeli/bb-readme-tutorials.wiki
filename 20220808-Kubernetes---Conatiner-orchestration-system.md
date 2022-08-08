@@ -67,11 +67,12 @@ K8S is short for Kubernetes. K (+8 other letters) S
     kubectl get namespace
     kubectl get pods --namespace=kube-system
 
-- Create one Pod manually
+## Create one Pod manually
 
-At this time create pods in default namespace only.
-When using image command, Kubernetes will pull it the image from dockerhub and create a docker container.
-Example below shows nginx web server
+Create Pods in default namespace only.
+
+When using image command, Kubernetes will pull it the image from dockerhub
+Below shows nginx web server
 
 ###
     kubectl run nginx --image=nginx
