@@ -79,7 +79,7 @@ Below shows nginx web server:
     kubectl run nginx --image=nginx
     kubectl get pods -o wide
     kubectl describe pod nginx
-Log in again to the node with SSH and use docker command to see the new containers
+Log in again to the Node with SSH and use docker command to see the new containers
 There are two containers. The one marked "- pause" is a backup (do not use)
 ###
     ssh docker@<IP-Address>   pwd: tcuser
@@ -93,7 +93,7 @@ There are two containers. The one marked "- pause" is a backup (do not use)
     kubectl delete pod nginx
 
 ## Deployment
-Let K8S create Pods automatically and then scale up/down
+Let K8S create Pods automatically and then scale up/down. That is called deployment.
 ###
     kubectl create deployment nginx-webserver --image=nginx
     kubectl get deployments 
@@ -105,7 +105,48 @@ Check Replicas (desired, updated, total, avaiable)
 
 
 
+## Scale up/down
+Scale up to deployment and check the IP-addresses on each Pod
+###
+    kubectl scale deployment nginix_webserver --replicas=5
+    kubectl get pods -o wide
 
+## Services
+To access the deployment nginix_webserver, port 80 must be exposed. That is made via K8S Service
+
+Check ClusterIP for the deployment. ClusterIP is not available outside the K8S cluster.
+###
+    kubectl expose deployment nginix_webserver --port=8080 --target-port=80
+    kubectl get services
+
+Check Targetports and Endpoints. Delete deployment and service.
+###
+    kubectl get service nginix_webserver
+
+Use Nodeport to access the service nginix_webserver
+###
+    kubectl expose deployment nginix_webserver --Type=NodePort --port=80
+    kubectl get svc
+    minikube ip
+To access deployment from an external browser. Click the url
+###
+    minicube service nginix_webserver
+
+
+
+
+
+
+
+    kubectl delete deployment nginix_webserver
+    kubectl delete service nginix_webserver
+    
+    
+
+
+
+
+      
 
 
 
