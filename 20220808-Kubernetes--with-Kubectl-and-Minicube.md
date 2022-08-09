@@ -145,6 +145,62 @@ To access deployment from an external browser:
 ###
     k set image deploy nginx-deployment nginx=nginx:stable-alpine
     k rollout status deploy nginx-deployment
+
+## Minikube dashboard
+###
+    minikube dashboard
+
+## Deleting all resources
+###
+    k delete all --all
+
+## Creating deployments and services with YML files
+Copy and save to deployment.yml
+###
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: k8s-web-hello
+    spec:
+      replicas: 5
+      selector:
+        matchLabels:
+          app: k8s-web-hello
+      template:
+        metadata:
+          labels:
+            app: k8s-web-hello
+        spec:
+          containers:
+          - name: k8s-web-hello
+            image: bstashchuk/k8s-web-hello
+            resources:
+              limits:
+                memory: "128Mi"
+                cpu: "250m"
+            ports:
+            - containerPort: 3000
+
+
+Copy and save to service.yml
+###
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: k8s-web-hello
+    spec:
+      type: LoadBalancer
+      selector:
+        app: k8s-web-hello
+      ports:
+      - port: 3030
+        targetPort: 3000
+
+Apply yml files to k8s
+###
+    k apply -f deployment.yml -f service.yml
+    minikube service k8s-web-hello
+    k delete -f deployment.yml -f service.yml
     
     
 
