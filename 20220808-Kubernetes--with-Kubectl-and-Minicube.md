@@ -128,9 +128,19 @@ Use Nodeport to access the service nginix_webserver
     kubectl expose deployment nginix_webserver --Type=NodePort --port=80
     kubectl get svc
     minikube ip
-To access deployment from an external browser. Click the url
+To access deployment from an external browser:
 ###
     minicube service nginix_webserver
+
+## Create a load balancer service
+###
+    kubectl delete  service nginix_webserver
+    kubectl expose deployment nginx-deployment --type=LoadBalancer --port=3000 --target-port=80
+    minikube service nginx-deployment
+
+
+
+## Update version of the docker image
 
 
 
