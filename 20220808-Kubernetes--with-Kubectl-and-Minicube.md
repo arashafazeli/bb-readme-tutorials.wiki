@@ -42,6 +42,7 @@ K8S is short for Kubernetes. K (+8 other letters) S
     curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
     sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
     kubectl version --client
+    alias k="kubectl"
 
 - Install Minicube
 ###
@@ -62,10 +63,10 @@ K8S is short for Kubernetes. K (+8 other letters) S
     exit
 - Kubectl
 ###
-    kubectl cluster-info
-    Kubectl get nodes
-    kubectl get namespace
-    kubectl get pods --namespace=kube-system
+    k cluster-info
+    k get nodes
+    k get namespace
+    k get pods --namespace=kube-system
 
 ## Create one Pod manually
 
@@ -76,9 +77,9 @@ When using image command, kubernetes pull the image from dockerhub.
 Below shows nginx web server:
 
 ###
-    kubectl run nginx --image=nginx
-    kubectl get pods -o wide
-    kubectl describe pod nginx
+    k run nginx --image=nginx
+    k get pods -o wide
+    k describe pod nginx
 Log in again to the Node with SSH and use docker command to see the new containers
 There are two containers. The one marked "- pause" is a backup (do not use)
 ###
@@ -90,43 +91,43 @@ There are two containers. The one marked "- pause" is a backup (do not use)
     curl <IP-ADRESS>
     exit (exits from the nginx container)
     exit (exits from the k8S Node)
-    kubectl delete pod nginx
+    k delete pod nginx
 
 ## Deployment
 Let K8S create Pods automatically and then scale up/down. That is called deployment.
 ###
-    kubectl create deployment nginx-webserver --image=nginx
-    kubectl get deployments 
-    kubectl get pods
+    k create deployment nginx-webserver --image=nginx
+    k get deploy 
+    k get pods
 
 Check Replicas (desired, updated, total, avaiable)
 ###
-    kubectl describe deployment nginx-webserver
+    k describe deploy nginx-webserver
 
 
 
 ## Scale up/down
 Scale up to deployment and check the IP-addresses on each Pod
 ###
-    kubectl scale deployment nginix_webserver --replicas=5
-    kubectl get pods -o wide
+    k scale deploy nginix_webserver --replicas=5
+    k get pods -o wide
 
 ## Services
 To access the deployment nginix_webserver, port 80 must be exposed. That is made via K8S Service
 
 Check ClusterIP for the deployment. ClusterIP is not available outside the K8S cluster.
 ###
-    kubectl expose deployment nginix_webserver --port=8080 --target-port=80
-    kubectl get services
+    k expose deploy nginix_webserver --port=8080 --target-port=80
+    k get services
 
 Check Targetports and Endpoints. Delete deployment and service.
 ###
-    kubectl get service nginix_webserver
+    k get svc nginix_webserver
 
 Use Nodeport to access the service nginix_webserver
 ###
-    kubectl expose deployment nginix_webserver --Type=NodePort --port=80
-    kubectl get svc
+    k expose deploy nginix_webserver --Type=NodePort --port=80
+    k get svc
     minikube ip
 To access deployment from an external browser:
 ###
@@ -134,22 +135,16 @@ To access deployment from an external browser:
 
 ## Create a load balancer service
 ###
-    kubectl delete  service nginix_webserver
-    kubectl expose deployment nginx-deployment --type=LoadBalancer --port=3000 --target-port=80
+    k delete svc nginix_webserver
+    k expose deploy nginx-deployment --type=LoadBalancer --port=3000 --target-port=80
     minikube service nginx-deployment
 
 
 
 ## Update version of the docker image
-
-
-
-
-
-
-
-    kubectl delete deployment nginix_webserver
-    kubectl delete service nginix_webserver
+###
+    k set image deploy nginx-deployment nginx=nginx:stable-alpine
+    k rollout status deploy nginx-deployment
     
     
 
