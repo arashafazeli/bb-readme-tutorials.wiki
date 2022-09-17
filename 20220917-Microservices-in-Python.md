@@ -76,8 +76,9 @@ This readme will cover microservices in Python using Flask Framework | Dockerize
 
 ### Create kubernetes templates with helm
 #
-    helm install webapp webapp
+    helm install web webapp/
 
+Error: INSTALLATION FAILED: YAML parse error on webapp/templates/deployment.yaml: error converting YAML to JSON: yaml: line 30: did not find expected key
 
 
 
