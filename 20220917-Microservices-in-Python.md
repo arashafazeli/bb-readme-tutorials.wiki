@@ -51,20 +51,32 @@ This readme will cover microservices in Python using Flask Framework | Dockerize
     docker-compose build
     docker-compose up -d
 - Copy minikube cluster IP and paste into browser
-- Check endpoint <cluster ip adress> /details
+- Check endpoint minikube ip adress> /details
 
-### Start kubernetes
+### Start webapp via kubernetes manually
 #
     cd kubernetes
     kubectl apply -f deployment.yml
     kubectl apply -f service.yml
-    kubctl get po,svc
+    kubectl get svc
 
-check pods and services
+### Check pods and services
+- Copy port from the NodePort service eg. 31950
+- In browser use minikube IP:31950
+- Update browser to se that responding nod(IP addresses) changes  
+
+###  Installing helm 
+#
+    curl https://baltocdn.com/helm/signing.asc | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
+    sudo apt-get install apt-transport-https --yes
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/helm.gpg] https://baltocdn.com/helm/stable/debian/ all main" |                  sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+    sudo apt-get update
+    sudo apt-get install helm
 
 
-
-
+### Create kubernetes templates with helm
+#
+    helm install webapp webapp
 
 
 
