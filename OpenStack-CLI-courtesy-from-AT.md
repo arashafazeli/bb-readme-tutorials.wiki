@@ -59,3 +59,5 @@ password :sudo cat /etc/gitlab/initial_root_password
 
 ### Voila!
 ​
+To register Gitlab runners
+https://www.fosstechnix.com/how-to-install-gitlab-runner-on-ubuntu/
