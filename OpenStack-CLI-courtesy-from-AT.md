@@ -59,21 +59,21 @@ password :sudo cat /etc/gitlab/initial_root_password
 ## Create a runner for Gitlab
  - Add a new server / instance
  - sudo apt update && apt upgrade
-### First add the official GitLab Repository using below command,
+###### First add the official GitLab Repository using below command,
  - curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
-### Run below command to install latest GitLab Runner on Ubuntu 20.04 LTS 
+###### Run below command to install latest GitLab Runner on Ubuntu 20.04 LTS 
  - sudo apt-get install gitlab-runner
-### use below commands to install specific version of GitLab Runner on Ubuntu.
+###### use below commands to install specific version of GitLab Runner on Ubuntu.
  - apt-cache madison gitlab-runner
-### Command to check GitLab Runner version
+###### Command to check GitLab Runner version
  - See version: sudo gitlab-runner -version
-### To check status if GitLab Runner service is running or not
+###### To check status if GitLab Runner service is running or not
  - sudo gitlab-runner status, change status to (start, stop, restart) to do what you need to do.
-### After install GitLab Runner you will see gitlab-runner user in /home directory
+###### After install GitLab Runner you will see gitlab-runner user in /home directory
  - cd /home -> ls -> output: gitlab-runner ubuntu
-### To grant sudo permission to gitlab-runner user, ope the visudo file
+###### To grant sudo permission to gitlab-runner user, ope the visudo file
  - sudo visudo
-### Add the gitlab-runner user in sudoers group and set NOPASSWD as shown below
+###### Add the gitlab-runner user in sudoers group and set NOPASSWD as shown below
  - User privilege specification
    root    ALL=(ALL:ALL) ALL
    (line to add) gitlab-runner ALL=(ALL:ALL) ALL
@@ -85,17 +85,17 @@ password :sudo cat /etc/gitlab/initial_root_password
  - Navigate to Settings and click on CI/CD inside this click on Expand of Runners section
  - Copy GitLab server URL and Registration Token under "Set up specific Runner automatically"-section
 
-### Now register your runner
+###### Now register your runner
  - sudo gitlab-runner register --url <http://your 10. IP-address> --registration-token $REGISTRATION_TOKEN
 
  - No you will get prompted with a choice, I choose "shell".
 
-### go to gitlab again
+###### go to gitlab again
  - Click on project settings -> CI/CD -> runners
  - Now "Available specific runners" should have appeared. click on the small pencil ( edit ) left of "remove runner"
  - Make sure you don't have any tags (tags will make your pipeline only trigger if tagged with that specific tag)
  - Check box "Run untagged jobs".
-### Go to your project
+###### Go to your project
  - Add a .gitlab-ci.yml file and test that your pipeline runs!
 
 ### Voila!
