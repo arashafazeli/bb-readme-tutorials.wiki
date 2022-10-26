@@ -37,6 +37,7 @@ Guide: https://docs.elastx.cloud/docs/openstack-iaas/guides/getting_started/
 
 ###### Set up instance
     sudo apt-get update
+    sudo apt upgrade
     sudo apt-get install -y curl openssh-server ca-certificates tzdata perl
     sudo apt-get install -y postfix
     choose no config
