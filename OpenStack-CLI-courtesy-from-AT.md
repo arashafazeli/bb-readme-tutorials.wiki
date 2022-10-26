@@ -50,6 +50,11 @@ username (unless other given); root
 
 password :sudo cat /etc/gitlab/initial_root_password
 
+##Hardening:
+   sudo ufw enable
+   sudo ufw allow 80
+   sudo ufw allow 443
+
 
 ### Voila!
 ​
