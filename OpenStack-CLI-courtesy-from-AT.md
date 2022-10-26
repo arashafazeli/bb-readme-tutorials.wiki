@@ -22,6 +22,7 @@ Guide: https://docs.elastx.cloud/docs/openstack-iaas/guides/getting_started/
 ###### Security Group
 - Create security group: `security group create <securitygroupname>`
 - Add Rule for Port 22: `security group rule create  --remote-ip 0.0.0.0/0 --dst-port 22 --protocol tcp <securitygroupname>`
+- Add HTTP to instance sec rules
 - Check that rule was added succesfully: `security group rule list <securitygroupname>`
 - (You can also add ping possibility if neccessary: `security group rule create  --remote-ip 0.0.0.0/0  --protocol icmp <securitygroupname>`)
 ​
@@ -33,6 +34,21 @@ Guide: https://docs.elastx.cloud/docs/openstack-iaas/guides/getting_started/
  - Create floating IP: `floating ip create elx-public1`
  - Add floating IP to instance: `server add floating ip gitlab-selfhosted  217.61.247.239``
  - Try SSH-ing into server: `ssh -i <keyname>.pem <imageversion>@<floatingip`
+
+###### Set up instance
+    sudo apt-get update
+    sudo apt-get install -y curl openssh-server ca-certificates tzdata perl
+    sudo apt-get install -y postfix
+    choose no config
+    curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ee/script.deb.sh | sudo bash
+    sudo EXTERNAL_URL="http://<local ip of instance>" apt-get install gitlab-ee
+
+http://floating ip
+
+username (unless other given); root
+
+password :sudo cat /etc/gitlab/initial_root_password
+
+
 ### Voila!
 ​
-(Next up: installing selfhosted gitlab on ubuntu, 
