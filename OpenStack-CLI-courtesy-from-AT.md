@@ -27,6 +27,7 @@ Guide: https://docs.elastx.cloud/docs/openstack-iaas/guides/getting_started/
 - (You can also add ping possibility if neccessary: `security group rule create  --remote-ip 0.0.0.0/0  --protocol icmp <securitygroupname>`)
 ​
 ###### Set up instance
+ - Use at least a flavor with minimal 4gb ram
  - List image: `image list`
  - Create instance from image: `server create --network <networkname> --flavor <flavorname> --image <imagename> --key-name <keypairname> <instancename>`
  - Remove default security group from instance: `server remove security group <instancename> default`
