@@ -1,46 +1,8 @@
 # Terraform 
 
-###### Docs for install terraform https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli 
+###### Docs for install terraform 
 
-- When installed Terraform, type terraform in cli
-
-## Quick start for Linux
-    Create a directory named learn-terraform-docker-container.
-        -  mkdir learn-terraform-docker-container
-        -  cd learn-terraform-docker-container
-
-    - Create a tf-file "main.tf". See example.
-
-        terraform {
-        required_providers { (Provider == Docker)
-            docker = {
-            source  = "kreuzwerker/docker"
-            version = "~> 2.13.0"
-            }
-        }
-        }
-
-        provider "docker" {} (creates and talk to infrastructure)
-
-
-        - (Resources, things in infrastructure that TF navigates for us. )
-        - (Docker_image, makes sure we have the docker image on place)
-
-        resource "docker_image" "nginx" { 
-        name         = "nginx:latest"
-        keep_locally = false
-        }
-
-        - (makes sure we have nginx docker container on place)
-
-        resource "docker_container" "nginx" {
-        image = docker_image.nginx.latest
-        name  = "tutorial"
-        ports {
-            internal = 80
-            external = 8000
-        }
-        }
+https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli 
 
 ## type TF commands
 - terraform init, creates a .terraform folder and terraform.lock file
@@ -57,33 +19,8 @@
 
 - If multiple tf-files is in same folder. terraform will think it is same project
 
-## OpenStack Provider
+## Openstack TF docs
 https://registry.terraform.io/providers/terraform-provider-openstack/openstack/latest/docs 
-
-###### Define required providers
-    terraform {
-    required_version = ">= 0.14.0"
-    required_providers {
-        openstack = {
-        source  = "terraform-provider-openstack/openstack"
-        version = "~> 1.48.0"
-        }
-    }
-    }
-###### Configure the OpenStack Provider
-    provider "openstack" {}
-
-###### Create a web server
-###### Check flavors and images through openstack cli
-    resource "openstack_compute_instance_v2" "test-server" {
-    name = "test-server"
-    flavor_name = "v1_mini-1"
-    image_name = "debian-11-latest"
-    --> to use specific network <--
-    network {
-        name = "name of openstack net"
-        }
-    }
 
 - Download openstack rc file (from, elastx, openstack)
 - copy password
@@ -100,15 +37,15 @@ https://registry.terraform.io/providers/terraform-provider-openstack/openstack/l
 
 ## Terraform self hosted Gitlab 
 
-# Define required providers
+# Define required providers, in this case tell TF that we use OpenStack
     terraform {
-    required_version = ">= 0.14.0"
-    required_providers {
-        openstack = {
-        source  = "terraform-provider-openstack/openstack"
-        version = "~> 1.48.0"
+        required_version = ">= 0.14.0"
+        required_providers {
+            openstack = {
+            source  = "terraform-provider-openstack/openstack"
+            version = "~> 1.48.0"
+            }
         }
-      }
     }
 
 ###### Configure the OpenStack Provider
@@ -133,41 +70,41 @@ https://registry.terraform.io/providers/terraform-provider-openstack/openstack/l
                 external_network_id = openstack network list -f yaml, choose public network id
                 (use id for excisiting router if you have one)
             }
-    - command: terraform apply (see terraform plan) say yes
+- command: terraform apply (see terraform plan) say yes
 
-            - network & subnet
-                resource "openstack_networking_network_v2" "gitlab-net" {
-                    name = "gitlab-net"
-                    admin_state_up = "true"
-                }
+        - network & subnet
+            resource "openstack_networking_network_v2" "gitlab-net" {
+                name = "gitlab-net"
+                admin_state_up = "true"
+            }
 
-                resource "openstack_networking_subnet_v2" "subnet-gitlab" {
-                    name       = "gitlab-subnet_1"
-                    network_id = "${openstack_networking_network_v2.gitlab-net.id}"
-                    cidr       = "192.168.199.0/24" (valid lan ip)
-                    ip_version = 4
-                }
-    - command: terraform apply, say yes
+            resource "openstack_networking_subnet_v2" "subnet-gitlab" {
+                name       = "gitlab-subnet_1"
+                network_id = "${openstack_networking_network_v2.gitlab-net.id}"
+                cidr       = "192.168.199.0/24" (valid lan ip)
+                ip_version = 4
+            }
+- command: terraform apply, say yes
 
 
             resource "openstack_networking_router_interface_v2" "router_interface_1" {
                 router_id = "${openstack_networking_router_v2.gitlab-router.id}" or if excisting router add only id(cli openstack router list -f yaml)
                 subnet_id = "${openstack_networking_subnet_v2.gitlab-subnet_1.id}"
             }
-    -  command: terraform apply, say yes
+-  command: terraform apply, say yes
 
-    - keypair
-    - create a key locally
-    - cli, ssh-keygen -f my-keypair
-    - two files has been created one private key and one public
-    - cat my-keypair.pub, copy file paste to "public_key = public key"
+- keypair
+- create a key locally
+- cli, ssh-keygen -f my-keypair
+- two files has been created one private key and one public
+- cat my-keypair.pub, copy file paste to "public_key = public key"
 
             resource "openstack_compute_keypair_v2" "my-keypair" {
                 name       = "my-keypair"
                 public_key = (only example key) "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDAjpC1hwiOCCmKEWxJ4qzTTsJbKzndLotBCz5PcwtUnflmU+gHJtWMZKpuEGVi29h0A/+ydKek1O18k10Ff+4tyFjiHDQAnOfgWf7+b1yK+qDip3X1C0UPMbwHlTfSGWLGZqd9LvEFx9k3h/M+VtMvwR1lJ9LUyTAImnNjWG7TaIPmui30HvM2UiFEmqkr4ijq45MyX2+fLIePLRIF61p4whjHAQYufqyno3BS48icQb4p6iVEZPo4AE2o9oIyQvj2mx4dk5Y8CgSETOZTYDOR3rU2fZTRDRgPJDH9FWvQjF5tA0p3d9CoWWd2s6GKKbfoUIi8R/Db1BSPJwkqB"
             }
 
-    - command: terraform apply, say yes
+- command: terraform apply, say yes
 
 ###### Security groups
 
@@ -206,7 +143,7 @@ https://registry.terraform.io/providers/terraform-provider-openstack/openstack/l
 - command: terraform apply, say yes
 
 ###### Floating ips
-    - See name of public network: openstack network list -f yaml
+- See name of public network: openstack network list -f yaml
 
         resource "openstack_networking_floatingip_v2" "gitlab-floatip-1" {
             pool = "elx-public1"
