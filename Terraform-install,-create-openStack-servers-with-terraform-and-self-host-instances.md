@@ -72,7 +72,7 @@ https://registry.terraform.io/providers/terraform-provider-openstack/openstack/l
             }
 - command: terraform apply (see terraform plan) say yes
 
-        - network & subnet
+- network & subnet
             resource "openstack_networking_network_v2" "gitlab-net" {
                 name = "gitlab-net"
                 admin_state_up = "true"
