@@ -30,7 +30,7 @@ To execute step 1:
 - Plan and see what changes will be commited with `terraform plan`
 - Apply changes with `terraform apply`
 - Run ansible playbook with `ansible-playbook main.yml`
-  - (If Error occurs try: ssh-keygen -R "hostname" locally on your computer)
+  - (If Error occurs try `ssh-keygen -R "hostname"` locally on your computer)
 
 Part 2:
 - Make changes and commit them to `index.php`
