@@ -54,6 +54,8 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 
 ## To execute part 2
 **Starting up:**
+### !!!Mer information om hur man sätter upp CapRover server!!!
+
 15. In Gitlab, click Settings, CI/CD and add following variables
 ###
     CAPROVER_URL = 
