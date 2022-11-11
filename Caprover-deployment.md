@@ -18,7 +18,7 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 - Attached Terraform file
 - Attached Ansible 
 
-## To execute part 1
+## Infrastructure as Code and Configuration Management
 
 **Starting up:**
 1. Make sure you do not already have an initalized terraform by destroying everything with: 
@@ -52,9 +52,8 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 ###
     ssh-keygen -R "hostname"
 
-## To execute part 2
-**Starting up:**
-### !!!Mer information om hur man sätter upp CapRover server!!!
+## Continuous Deployment showcase
+### Adding variables:
 
 15. In Gitlab, click Settings, CI/CD and add following variables
 ###
@@ -62,13 +61,68 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
     CAPROVER_PASSWORD = 
     CAPROVER_APP = 
 
+### CapRover Root Domain Configurations
+
+16. Open caprover webpage floatinIP:3000 (default password captain42)
+17. Add your caprover.domain
 
 
-16. To activate the pipline and add to CapRover 
-- Make changes and commit them to `index.php`
-- The pipeline will push the changes to the Docker container, which will then be added to Caprover
+### Enable HTTPS on CapRover webpage
+
+18. Open caprover webpage http://caprover_domain:3000 (default password captain42)
+19. Press update domain
+20. Click enable HTTPS button
+21. State your mailadress
+22. Click force
+
+### Create a new app
+23. Name your app
+24. Click Create new app 
+
+### Add remote registry in cluster 
+25. Click cluster section on the left side
+26. Click cluster
+27. Click add remote registry
+28. Add Gitlab credentials
+###
+    Password:Personal accesstoken
+    domain registry.gitlab.com/lura00/u08_breakingbad-demo/lura00:latest
+    image prexix lura00
+29. Click Add remote registry
+
+### Disable Default Push
+30. Click on the edit entry default push registry
+31. Click edit
+32. Disable push
+33. Choose disable push
+34. Save and update
+
+
+### Activate the pipeline and add to CapRover 
+35. Make changes and commit them to `index.php`
+36. The pipeline will push the changes to the Docker container, which will then be added to Caprover
+37. Open caprover webpage https://caprover_domain:3000
+38. Click apps
+39. Choose app
+40. Click enable HTTPS
+
+
+
+
+
+
+
+
+
+After pipline and app is built
+
+
+
 
 ![tada](https://www.pngkit.com/png/detail/165-1650218_at-the-movies-will-smith-meme-tada.png)
+
+
+
 
 
 
