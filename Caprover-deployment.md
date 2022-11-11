@@ -16,7 +16,7 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 ### Prerequisites
 - Terraform and Ansible installed on local computer
 - Attached Terraform file
-- Attached Ansible 
+- Attached Ansible file
 
 ## Infrastructure as Code and Configuration Management
 
@@ -70,7 +70,6 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 ### Enable HTTPS on CapRover webpage
 
 18. Open caprover webpage http://caprover_domain:3000 (default password captain42)
-19. Press update domain
 20. Click enable HTTPS button
 21. State your mailadress
 22. Click force
@@ -91,17 +90,17 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 29. Click Add remote registry
 
 ### Disable Default Push
-30. Click on the edit entry default push registry
+
 31. Click edit
 32. Disable push
-33. Choose disable push
+33. Choose disable push from dropdown menu
 34. Save and update
 
 
 ### Activate the pipeline and add to CapRover 
-35. Make changes and commit them to `index.php`
-36. The pipeline will push the changes to the Docker container, which will then be added to Caprover
-37. Open caprover webpage https://caprover_domain:3000
+35. Trigg pipline
+36. The pipeline will build and push Docker container, which will be applied to Caprover
+37. Open caprover webpage https://caprover_domain
 38. Click apps
 39. Choose app
 40. Click enable HTTPS
