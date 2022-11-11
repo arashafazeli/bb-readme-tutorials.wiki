@@ -24,11 +24,9 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 1. Make sure you do not already have an initalized terraform by destroying everything with: 
 ###
     terraform destroy 
-2. Move RC-file and keys from Elastx
+2. Head over to you browser and go to your Elastx page. To the left you'll find a menu section called "Project" -> "API access", in the top right corner you'll find the "Download Openstack RC file"
 3. Source the chas-RC file
-4. Change name to you own keypair name:
-###
-    Change row 58, 179 (Compute instance) and 200 (Compute instance) in Terraform-file
+4. Head over to the openstack.tf file and change stated keypair name to your own keypair name
 5. Check connectivity to server:
 ###
     ssh -i my_keypair ubuntu@IP
@@ -53,13 +51,6 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
     ssh-keygen -R "hostname"
 
 ## Continuous Deployment showcase
-### Adding variables:
-
-15. In Gitlab, click Settings, CI/CD and add following variables
-###
-    CAPROVER_URL = 
-    CAPROVER_PASSWORD = 
-    CAPROVER_APP = 
 
 ### CapRover Root Domain Configurations
 
@@ -95,6 +86,14 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 32. Disable push
 33. Choose disable push from dropdown menu
 34. Save and update
+
+### Adding variables:
+
+15. In Gitlab, click Settings, CI/CD and add following variables
+###
+    CAPROVER_URL = 
+    CAPROVER_PASSWORD = 
+    CAPROVER_APP = 
 
 
 ### Activate the pipeline and add to CapRover 
