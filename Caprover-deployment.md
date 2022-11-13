@@ -94,9 +94,6 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
     Key : CAPROVER_URL , Value : https://captain.root.domain.com/ [replace it with your domain]
     Key : CAPROVER_PASSWORD , Value : mYpAsSwOrD [replace it with your password]
     Key : CAPROVER_APP , Value : my-test-gitlab-deploy [replace it with your app name]
-    Key : CAPROVER_URL , Value : https://captain.root.domain.com/ [replace it with your domain]
-    Key : CAPROVER_PASSWORD , Value : mYpAsSwOrD [replace it with your password]
-    Key : CAPROVER_APP , Value : my-test-gitlab-deploy [replace it with your app name]
 
 
 ### Activate the pipeline and add to CapRover 
