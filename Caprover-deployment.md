@@ -42,11 +42,11 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
     terraform plan
     terraform apply
 
-13. Run ansible playbook in projects root directory:
+10. Run ansible playbook in projects root directory:
 ###
     ansible-playbook main.yml
 
-14. If Error occurs try following on your computer
+11. If Error occurs try following on your computer
 ###
     ssh-keygen -R "hostname"
 
@@ -54,68 +54,60 @@ In this project we are using Caprover which is an open-source PaaS (Platform as 
 
 ### CapRover Root Domain Configurations
 
-16. Open caprover webpage floatinIP:3000 (default password captain42)
-17. Add your caprover.domain
+12. Open caprover webpage floatinIP:3000 (default password captain42)
+13. Add your caprover.domain
 
 
 ### Enable HTTPS on CapRover webpage
 
-18. Open caprover webpage http://caprover_domain:3000 (default password captain42)
-20. Click enable HTTPS button
-21. State your mailadress
-22. Click force
+14. Open caprover webpage http://caprover_domain:3000 (default password captain42)
+15. Click enable HTTPS button
+16. State your mailadress
+17. Click force
 
 ### Create a new app
-23. Name your app
-24. Click Create new app 
+18. Name your app
+19. Click Create new app 
 
 ### Add remote registry in cluster 
-25. Click cluster section on the left side
-26. Click cluster
-27. Click add remote registry
-28. Add Gitlab credentials
+20. Click cluster section on the left side
+21. Click cluster
+22. Click add remote registry
+23. Add Gitlab credentials
 ###
     Password:Personal accesstoken
     domain registry.gitlab.com/lura00/u08_breakingbad-demo/lura00:latest
     image prexix lura00
-29. Click Add remote registry
+24. Click Add remote registry
 
 ### Disable Default Push
 
-31. Click edit
-32. Disable push
-33. Choose disable push from dropdown menu
-34. Save and update
+25. Click edit
+26. Disable push
+27. Choose disable push from dropdown menu
+28. Save and update
 
 ### Adding variables:
 
-15. In Gitlab, click Settings, CI/CD and add following variables
+29. In Gitlab, click Settings, CI/CD and add following variables
 ###
-    CAPROVER_URL = 
-    CAPROVER_PASSWORD = 
-    CAPROVER_APP = 
+    Key : CAPROVER_URL , Value : https://captain.root.domain.com/ [replace it with your domain]
+    Key : CAPROVER_PASSWORD , Value : mYpAsSwOrD [replace it with your password]
+    Key : CAPROVER_APP , Value : my-test-gitlab-deploy [replace it with your app name]
+    Key : CAPROVER_URL , Value : https://captain.root.domain.com/ [replace it with your domain]
+    Key : CAPROVER_PASSWORD , Value : mYpAsSwOrD [replace it with your password]
+    Key : CAPROVER_APP , Value : my-test-gitlab-deploy [replace it with your app name]
 
 
 ### Activate the pipeline and add to CapRover 
-35. Trigg pipline
-36. The pipeline will build and push Docker container, which will be applied to Caprover
-37. Open caprover webpage https://caprover_domain
-38. Click apps
-39. Choose app
-40. Click enable HTTPS
-
-
-
-
-
-
-
-
+30. Trigg pipline
+31. The pipeline will build and push Docker container, which will be applied to Caprover
+32. Open caprover webpage https://caprover_domain
+33. Click apps
+34. Choose app
+35. Click enable HTTPS
 
 After pipline and app is built
-
-
-
 
 ![tada](https://www.pngkit.com/png/detail/165-1650218_at-the-movies-will-smith-meme-tada.png)
 
